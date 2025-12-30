@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Rekomendasi Wisata</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d9488;
+            --secondary: #14b8a6;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            display: grid;
+            grid-template-columns: 1fr;
+            margin-bottom: 40px;
+        }
+
+        /* ========= GAMBAR ========= */
+        .image-wrapper {
+            width: 100%;
+            height: 340px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.2),
+                rgba(0,0,0,0.6)
+            );
+        }
+
+        .badge-floating {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            background: rgba(255,255,255,0.9);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ========= KONTEN ========= */
+        .content {
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .content h2 {
+            margin: 0 0 10px;
+            color: var(--dark);
+            font-size: 26px;
+        }
+
+        .content p {
+            color: var(--gray);
+            font-size: 14.5px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .info div {
+            background: #f1f5f9;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 15px 30px rgba(13,148,136,0.35);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .image-wrapper {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Hasil Rekomendasi Wisata</h1>
+        <p>
+            Berikut <strong>3 destinasi wisata terbaik</strong> berdasarkan preferensi yang Anda pilih
+        </p>
+    </div>
+
+    {% for hasil in hasil_list %}
+    <div class="card">
+
+        <!-- GAMBAR -->
+        <div class="image-wrapper">
+            <span class="badge-floating">
+                {{ hasil.jenis }}
+            </span>
+            <span class="rank-badge">
+                Rekomendasi #{{ loop.index }}
+            </span>
+            <img 
+                src="{{ url_for('static', filename='images/' + hasil.gambar) }}" 
+                alt="{{ hasil.nama }}"
+            >
+        </div>
+
+        <!-- KONTEN -->
+        <div class="content">
+            <div>
+                <h2>{{ hasil.nama }}</h2>
+
+                <p>
+                    Destinasi wisata <strong>{{ hasil.jenis }}</strong> yang direkomendasikan
+                    berdasarkan kombinasi metode <strong>Naive Bayes</strong> dan
+                    <strong>Rule Based berbobot</strong>.
+                </p>
+
+                <div class="info">
+                    <div>💰 Anggaran: {{ hasil.anggaran }}</div>
+                    <div>📍 Jarak: {{ hasil.jarak }}</div>
+                    <div>🕒 Waktu: {{ hasil.waktu }}</div>
+                    <div>🚗 Akses: {{ hasil.akses }}</div>
+                    <div>🏕 Fasilitas: {{ hasil.fasilitas }}</div>
+                    <div>👥 Keramaian: {{ hasil.keramaian }}</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="{{ hasil.maps }}" target="_blank" class="btn btn-primary">
+                    📍 Lihat di Google Maps
+                </a>
+                <a href="/" class="btn btn-outline">
+                    ⬅ Kembali
+                </a>
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

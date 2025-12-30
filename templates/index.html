@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Rekomendasi Wisata Kebumen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d9488;
+            --secondary: #14b8a6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        /* LEFT PANEL */
+        .info {
+            background: linear-gradient(160deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px;
+        }
+
+        .info h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .info p {
+            line-height: 1.7;
+            font-size: 15px;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* RIGHT PANEL */
+        .form-wrapper {
+            padding: 45px 50px;
+        }
+
+        .form-wrapper h2 {
+            margin-bottom: 10px;
+            font-size: 26px;
+            color: var(--dark);
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        select {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        button {
+            margin-top: 10px;
+            grid-column: span 2;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: 0.3s ease;
+            box-shadow: 0 15px 30px rgba(13,148,136,0.35);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(13,148,136,0.45);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .info {
+                padding: 40px;
+                text-align: center;
+            }
+
+            .form-wrapper {
+                padding: 40px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT INFO -->
+    <div class="info">
+        <div class="badge">Kebumen Tour Guide</div>
+        <h1>Rekomendasi Wisata Kebumen</h1>
+        <p>
+            Temukan destinasi wisata terbaik di Kebumen berdasarkan preferensi Anda.
+            Sistem ini menggunakan pendekatan sistem pakar untuk memberikan rekomendasi
+            yang paling sesuai dengan kebutuhan, waktu, dan anggaran Anda.
+        </p>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-wrapper">
+        <h2>Form Preferensi</h2>
+        <div class="subtitle">Silakan pilih kriteria wisata yang Anda inginkan</div>
+
+<form action="/predict" method="post">
+
+    <div class="form-group">
+        <label>Anggaran</label>
+        <select name="anggaran" required>
+            <option>Murah</option>
+            <option>Menengah</option>
+            <option>Elite</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Jarak</label>
+        <select name="jarak" required>
+            <option>Dekat</option>
+            <option>Sedang</option>
+            <option>Jauh</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Waktu Kunjungan</label>
+        <select name="waktu" required>
+            <option>Pagi</option>
+            <option>Siang</option>
+            <option>Sore</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Aksesibilitas</label>
+        <select name="akses" required>
+            <option>Mudah</option>
+            <option>Sedang</option>
+            <option>Sulit</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Fasilitas</label>
+        <select name="fasilitas" required>
+            <option>Lengkap</option>
+            <option>Cukup</option>
+            <option>Minim</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Tujuan Kunjungan</label>
+        <select name="tujuan" required>
+            <option>Kuliner</option>
+            <option>Edukasi</option>
+            <option>Relaksasi</option>
+            <option>Petualangan</option>
+            <option>Santai</option>
+            <option>Foto</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Tipe Pengunjung</label>
+        <select name="tipe" required>
+            <option>Sendiri</option>
+            <option>Keluarga</option>
+            <option>Pasangan</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Durasi Kunjungan</label>
+        <select name="durasi" required>
+            <option>Singkat</option>
+            <option>Sedang</option>
+            <option>Lama</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Cuaca</label>
+        <select name="cuaca" required>
+            <option>Cerah</option>
+            <option>Mendung</option>
+            <option>Hujan</option>
+        </select>
+    </div>
+
+    <div class="form-group full">
+        <label>Keramaian</label>
+        <select name="keramaian" required>
+            <option>Ramai</option>
+            <option>Sedang</option>
+            <option>Sepi</option>
+        </select>
+    </div>
+
+    <button type="submit">🔍 Dapatkan Rekomendasi</button>
+</form>
+
+</div>
+
+</body>
+</html>
